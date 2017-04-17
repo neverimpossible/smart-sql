@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<SmartSqlMap Scope="T_Test"  xmlns="http://SmartSql.net/schemas/SmartSqlMap.xsd">
+  <Statements>
+    <Statement Id="QueryParams">
+      
+    </Statement>
+    <Statement Id="Insert">
+      INSERT INTO T_Test
+      ([Name])
+      VALUES
+      (@Name)
+      ;
+      Select @@IDENTITY
+    </Statement>
+    <Statement Id="Delete">
+      Delete T_Test
+      Where Id=@Id
+    </Statement>
+    <Statement Id="Update">
+      Update T_Test
+      Set Name=@Name
+      Where Id=@Id
+    </Statement>
+    <Statement Id="GetList">
+      Select Top 10 T.* From T_Test T
+      <Include RefId="QueryParams"/>
+      Order By Id Desc
+    </Statement>
+
+  </Statements>
+</SmartSqlMap>
