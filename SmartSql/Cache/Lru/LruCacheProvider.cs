@@ -19,12 +19,12 @@ namespace SmartSql.Cache
             _keyList = ArrayList.Synchronized(new ArrayList());
         }
 
-        public bool Remove(CacheKey key)
+        public bool Remove(CacheKey cacheKey)
         {
-            object o = this[key,typeof(object)];
+            object o = this[cacheKey,typeof(object)];
 
-            _keyList.Remove(key);
-            _cache.Remove(key);
+            _keyList.Remove(cacheKey);
+            _cache.Remove(cacheKey);
             return true;
         }
 
@@ -33,18 +33,18 @@ namespace SmartSql.Cache
             _cache.Clear();
             _keyList.Clear();
         }
-        public object this[CacheKey key, Type type]
+        public object this[CacheKey cacheKey, Type type]
         {
             get
             {
-                _keyList.Remove(key);
-                _keyList.Add(key);
-                return _cache[key];
+                _keyList.Remove(cacheKey);
+                _keyList.Add(cacheKey);
+                return _cache[cacheKey];
             }
             set
             {
-                _cache[key] = value;
-                _keyList.Add(key);
+                _cache[cacheKey] = value;
+                _keyList.Add(cacheKey);
                 if (_keyList.Count > _cacheSize)
                 {
                     object oldestKey = _keyList[0];
