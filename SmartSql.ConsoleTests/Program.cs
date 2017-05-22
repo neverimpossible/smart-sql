@@ -1,0 +1,39 @@
+﻿using SmartSql.Abstractions;
+using SmartSql.ZooKeeperConfig;
+using System;
+using System.Threading;
+using System.Linq;
+
+namespace SmartSql.ConsoleTests
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string connStr = "192.168.31.103:2181";
+            var configLoader = new ZooKeeperConfigLoader(connStr);
+            string configPath = "/Config/App1/SmartSqlMapConfig.xml";
+            var SqlMapper = new SmartSqlMapper(configPath, configLoader);
+
+            int i = 0;
+            for (i = 0; i < 10; i++)
+            {
+                Console.ReadLine();
+                var list = SqlMapper.Query<T_Test>(new RequestContext
+                {
+                    Scope = "T_Test",
+                    SqlId = "GetList",
+                    Request = new { Ids = new long[] { 1, 2, 3, 4 } }
+                });
+                Console.WriteLine($"{list.Count()}");
+            }
+
+            Console.WriteLine("Hello World!");
+        }
+    }
+    public class T_Test
+    {
+        public long Id { get; set; }
+        public String Name { get; set; }
+    }
+}

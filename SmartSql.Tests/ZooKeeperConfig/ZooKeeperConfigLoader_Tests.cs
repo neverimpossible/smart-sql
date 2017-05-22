@@ -4,22 +4,37 @@ using System.Text;
 using Xunit;
 using SmartSql.ZooKeeperConfig;
 using SmartSql;
+using SmartSql.Abstractions;
+using System.Threading;
+
 namespace SmartSql.Tests.ZooKeeperConfig
 {
-    public class ZooKeeperConfigLoader_Tests 
+    public class ZooKeeperConfigLoader_Tests
     {
+        protected ISmartSqlMapper SqlMapper { get; set; }
 
-
-        [Fact]
-        public void Load()
+        public ZooKeeperConfigLoader_Tests()
         {
             string connStr = "192.168.31.103:2181";
             var configLoader = new ZooKeeperConfigLoader(connStr);
             string configPath = "/Config/App1/SmartSqlMapConfig.xml";
-            var mapper = new SmartSqlMapper(configPath, configLoader);
+            SqlMapper = new SmartSqlMapper(configPath, configLoader);
+        }
 
-            Assert.NotNull(mapper);
-
+        [Fact]
+        public void Query_OnChangeConfig()
+        {
+            int i = 0;
+            for (i = 0; i < 10; i++)
+            {
+                var list = SqlMapper.Query<T_Test>(new RequestContext
+                {
+                    Scope = "T_Test",
+                    SqlId = "GetList",
+                    Request = new { Ids = new long[] { 1, 2, 3, 4 } }
+                });
+                Thread.Sleep(50);
+            }
         }
     }
 }
