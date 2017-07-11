@@ -12,7 +12,7 @@ namespace SmartSql.SqlMap.Tags
         public override bool IsCondition(object paramObj)
         {
             Object reqVal = paramObj.GetValue(Property);
-           return reqVal == null;
+            return reqVal == null;
 
         }
     }
