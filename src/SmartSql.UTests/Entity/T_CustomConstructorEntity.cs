@@ -6,7 +6,8 @@ namespace SmartSql.UTests.Entity
 {
     public class T_CustomConstructorEntity
     {
-        public T_CustomConstructorEntity(long fLong, decimal fDecimal)
+        private T_CustomConstructorEntity() { }
+        private T_CustomConstructorEntity(long fLong, decimal fDecimal)
         {
             FLong = fLong;
             FDecimal = fDecimal;
