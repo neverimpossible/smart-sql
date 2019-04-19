@@ -18,11 +18,11 @@ namespace SmartSql.Test.Unit.Tags
         [Fact]
         public void Set_Test()
         {
-            var user = SqlMapper.QuerySingle<User>(new RequestContext
+            var iRows = SqlMapper.Execute(new RequestContext
             {
                 Scope = nameof(SetTest),
                 SqlId = "UpdateUser",
-                Request = new { UserName = "SmartSql",Status=1,Id=1 }
+                Request = new { UserName = "MySmartSql",Status=1,Id=1 }
             });
             Assert.True(true);
         }
